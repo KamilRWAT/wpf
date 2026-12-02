@@ -7,6 +7,71 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="20" Grid.Column="0
+                    " Grid.Row="0">
+            <!-- x:Name generuje pole dostępne w C# -->
+            <TextBlock  Text="{Binding Pilkarz.Imie}" 
+                        FontSize="16" />
+            <TextBlock  Text="{Binding Pilkarz.Nazwisko}" 
+                        FontSize="16" />
+            <TextBlock  Text="{Binding Pilkarz.Wynagrodzenie}" 
+                        FontSize="16" />
 
+            <Button Content="Podwyżka" 
+                Margin="0,12,0,0"
+                Click="PodwyzkaButton_Click" />
+
+            <TextBlock  Text="{Binding NazwaKlasyPilkarz}" 
+                        FontSize="16" />
+        </StackPanel>
+
+        <StackPanel Margin="20" Grid.Column="1
+                    " Grid.Row="0">
+            <!-- x:Name generuje pole dostępne w C# -->
+            <TextBlock  Text="{Binding Sportowiec.Imie}" 
+                        FontSize="16" />
+            <TextBlock  Text="{Binding Sportowiec.Nazwisko}" 
+                        FontSize="16" />
+            <TextBlock  Text="{Binding Sportowiec.Wynagrodzenie}" 
+                        FontSize="16" />
+            <TextBox x:Name="txtPodwyzkaSportowiec" Text="0" TextAlignment="Center"/>
+
+            <Button Content="Podwyżka" 
+                Margin="0,12,0,0"
+                Click="PodwyzkaSportowiecButton_Click" />
+
+            <TextBlock  Text="{Binding NazwaKlasySportowiec}" 
+                        FontSize="16" />
+        </StackPanel>
+        <StackPanel Margin="20" Grid.Column="0
+                    " Grid.Row="1">
+            
+            <TextBlock  x:Name="txtImiePilkarz"
+                        Text="Imie"
+                        FontSize="16" />
+            <TextBlock  x:Name="txtNazwiskoPilkarz"
+                        Text="Nazwisko"
+                        FontSize="16" />
+            <TextBlock  x:Name="txtWynagrodzeniePilkarz"
+                        Text="Wynagrodzenie"
+                        FontSize="16" />
+            <TextBox x:Name="txtPodwyzkaPilkarz" Text="0" TextAlignment="Center"/>
+
+            <Button Content="Podwyżka" 
+                Margin="0,12,0,0"
+                Click="PodwyzkaPilkarzButton_Click" />
+
+            <TextBlock  Text="{Binding NazwaKlasyPilkarz}" 
+                        FontSize="16" />
+        </StackPanel>
     </Grid>
+
 </Window>
