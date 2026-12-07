@@ -21,6 +21,7 @@ namespace wpfPodstawy
         public string NazwaKlasyPilkarz { get; set; }
         public string NazwaKlasySportowiec { get; set; }
         Pilkarz pilkarz2;
+        List<Sportowiec> Sportowcy = new List<Sportowiec>();
 
         public MainWindow()
         {
@@ -37,6 +38,8 @@ namespace wpfPodstawy
             txtImiePilkarz.Text = pilkarz2.Imie;
             txtNazwiskoPilkarz.Text = pilkarz2.Nazwisko;
             txtWynagrodzeniePilkarz.Text = pilkarz2.Wynagrodzenie.ToString();
+
+            Sportowcy.Add(Sportowiec);
         }
 
         private void PodwyzkaButton_Click(object sender, RoutedEventArgs e)
@@ -55,6 +58,40 @@ namespace wpfPodstawy
         {
             pilkarz2.Podwyzka(Convert.ToDouble(txtPodwyzkaPilkarz.Text));
             txtWynagrodzeniePilkarz.Text = pilkarz2.Wynagrodzenie.ToString();
+        }
+        private void DodajSportowcaButton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Sportowiec nowySportowiec = new Sportowiec(
+                            txtImieSportowiecInput.Text,
+                            txtNazwiskoSportowiecInput.Text,
+                            Convert.ToInt32(txtRokUrodzeniaInput.Text),
+                            Convert.ToDouble(txtWynagrodzenieSportowiecInput.Text));
+                txtImieSportowiecInput.Text = "";
+                txtNazwiskoSportowiecInput.Text = "";
+                txtRokUrodzeniaInput.Text = "";
+                txtWynagrodzenieSportowiecInput.Text = "";
+
+                Sportowcy.Add(nowySportowiec);
+                MessageBox.Show($"Dodano nowego sportowca: {nowySportowiec.PelnaNazwa}" +
+                    $", wiek: {nowySportowiec.ObliczWiek()}" +
+                    $", wynagrodzenie po podatku: " +
+                    $"{nowySportowiec.ObliczWynagrodzeniePoPodatku()}");
+            }
+            catch (Exception)
+            {
+                MessageBox.Show($"Wystąpił błąd podczas dodawania sportowca. Sprawdź poprawność danych. ");
+            }
+
+        }
+        private void WyświetlLiczbeSportowcówButton_Click(object sender, RoutedEventArgs e)
+        {
+            SportowcyView sportowcyView = new SportowcyView(Sportowcy);
+            this.Hide();
+            sportowcyView.ShowDialog();
+            this.Show();
+
         }
     }
 }

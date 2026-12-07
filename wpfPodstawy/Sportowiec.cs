@@ -56,11 +56,11 @@ namespace wpfPodstawy
         {
             if(Wynagrodzenie >=150000)
             {
-                return Wynagrodzenie * 0.32;
+                return Wynagrodzenie -=Wynagrodzenie * 0.32;
             }
             else
             {
-                return Wynagrodzenie * 0.18;
+                return Wynagrodzenie -= Wynagrodzenie * 0.18;
             }
         }
 

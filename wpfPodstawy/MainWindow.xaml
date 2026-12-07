@@ -10,6 +10,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="20" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
@@ -72,6 +73,53 @@
             <TextBlock  Text="{Binding NazwaKlasyPilkarz}" 
                         FontSize="16" />
         </StackPanel>
+        <StackPanel Margin="20" Grid.Column="1
+                    " Grid.Row="1">
+
+            <DockPanel >
+                <TextBlock  x:Name="txtImieSportowiec"
+                            Text="Imie"
+                            FontSize="16"
+                            Width="120"
+                            DockPanel.Dock="Left"/>
+                <TextBox x:Name="txtImieSportowiecInput" Width="200"
+                         DockPanel.Dock="Right"/>
+            </DockPanel>
+            <DockPanel Margin="0,5,0,0">
+                <TextBlock  x:Name="txtNazwiskoSportowiec"
+                        Text="Nazwisko"
+                        FontSize="16"
+                        Width="120"
+                        DockPanel.Dock="Left"/>
+                <TextBox x:Name="txtNazwiskoSportowiecInput" Width="200"
+                         DockPanel.Dock="Right"/>
+            </DockPanel>
+            <DockPanel Margin="0,5,0,0">
+                <TextBlock  x:Name="txtRokUrodzenia"
+                            Text="Rok Urodzenia"
+                            FontSize="16"
+                            Width="120"
+                            DockPanel.Dock="Left"/>
+                <TextBox x:Name="txtRokUrodzeniaInput" Width="200"
+                         DockPanel.Dock="Right"/>
+            </DockPanel>
+            <DockPanel Margin="0,5,0,0">
+                <TextBlock  x:Name="txtWynagrodzenieSportowiec"
+                            Text="Wynagrodzenie"
+                            FontSize="16"
+                            Width="120"
+                            DockPanel.Dock="Left"/>
+                <TextBox x:Name="txtWynagrodzenieSportowiecInput" Width="200"
+                         DockPanel.Dock="Right"/>
+            </DockPanel>
+
+            <Button Content="Dodaj Sportowca" 
+                Margin="0,12,0,0"
+                Click="DodajSportowcaButton_Click" />
+        </StackPanel>
+
+        <Button Grid.Row="2" Grid.ColumnSpan="2" Width="200" Content="Wyświetl Liczbę Sportowców"
+                Click="WyświetlLiczbeSportowcówButton_Click"/>
     </Grid>
 
 </Window>
