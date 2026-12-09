@@ -9,7 +9,18 @@
     <Grid>
         <StackPanel Margin="20">
             <TextBlock Text="Lista sportowców" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
-            <ListBox ItemsSource="{Binding Sportowcy}" DisplayMemberPath="PelnaNazwa" />
+            <ListBox x:Name="SportowcyListBox" ItemsSource="{Binding Sportowcy}" DisplayMemberPath="PelnaNazwa"/>
+            <Button Content="Wyświetl informacje o sportowcu" Margin="0,10,0,0" Width="200" Height="30" Click="WyświetlInformacjeButton_Click"/>
+            <ListBox x:Name="SportowcyListBox2" ItemsSource="{Binding Sportowcy}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                            <TextBlock Text="{Binding PelnaNazwa}" Margin="0,5,10,5"/>
+                            <Button Content="Wyświetl informacje" Margin="20,5,0,5" Width="150" Height="25" Click="WyświetlInformacje2Button_Click"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
         </StackPanel>
     </Grid>
 </Window>

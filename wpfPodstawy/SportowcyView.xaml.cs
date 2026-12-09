@@ -25,5 +25,33 @@ namespace wpfPodstawy
             DataContext = this;
             InitializeComponent();
         }
+
+        public void WyświetlInformacjeButton_Click(object sender, RoutedEventArgs e)
+        {
+            Sportowiec wybranySportowiec = SportowcyListBox.SelectedItem as Sportowiec;
+            if (wybranySportowiec != null)
+            {
+                WyswietlSportowcaView wyswietlSportowcaView = new WyswietlSportowcaView(wybranySportowiec);
+                wyswietlSportowcaView.Show();
+            }
+            else
+            {
+                MessageBox.Show("Proszę wybrać sportowca z listy.");
+            }
+        }
+        public void WyświetlInformacje2Button_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            //Sportowiec wybranySportowiec = button.DataContext as Sportowiec;
+            if ( button.DataContext is Sportowiec wybranySportowiec)
+            {
+                WyswietlSportowcaView wyswietlSportowcaView = new WyswietlSportowcaView(wybranySportowiec);
+                wyswietlSportowcaView.Show();
+            }
+            else
+            {
+                MessageBox.Show("Proszę wybrać sportowca z listy.");
+            }
+        }
     }
 }
